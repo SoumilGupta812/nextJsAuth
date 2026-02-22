@@ -10,6 +10,7 @@ export async function POST(request: NextRequest) {
       verifyToken: token,
       verifyTokenExpiry: { $gt: new Date() },
     });
+
     if (!user) {
       return NextResponse.json({ message: "Invalid token" }, { status: 400 });
     }

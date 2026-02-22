@@ -7,6 +7,7 @@ export async function GET(request: NextRequest) {
   try {
     const tokenId = await getDataFromToken(request);
     const user = await User.findOne({ _id: tokenId }).select("-password");
+
     if (!user) {
       return NextResponse.json({ message: "User not found" }, { status: 404 });
     }
